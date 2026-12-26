@@ -1,0 +1,7 @@
+data/creditcard_raw.csv
+data/fraud.duckdb
+data/fraud.duckdb.wal
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/

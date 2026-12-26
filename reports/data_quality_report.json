@@ -1,0 +1,126 @@
+{
+ "1. Raw data (after extract)": [
+  {
+   "check": "schema_columns",
+   "severity": "CRITICAL",
+   "passed": true,
+   "detail": "missing=[] unexpected=[]"
+  },
+  {
+   "check": "numeric_types",
+   "severity": "CRITICAL",
+   "passed": true,
+   "detail": "non-numeric columns: []"
+  },
+  {
+   "check": "row_count_in_expected_range",
+   "severity": "WARN",
+   "passed": true,
+   "detail": "rows=284,807 (expected 200k-400k)"
+  },
+  {
+   "check": "no_nulls",
+   "severity": "CRITICAL",
+   "passed": true,
+   "detail": "null cells=0"
+  },
+  {
+   "check": "class_is_binary",
+   "severity": "CRITICAL",
+   "passed": true,
+   "detail": "rows with Class not in (0,1): 0"
+  },
+  {
+   "check": "amount_non_negative",
+   "severity": "CRITICAL",
+   "passed": true,
+   "detail": "min Amount=0.0"
+  },
+  {
+   "check": "time_non_negative",
+   "severity": "CRITICAL",
+   "passed": true,
+   "detail": "Time >= 0"
+  },
+  {
+   "check": "time_sorted_in_file_order",
+   "severity": "CRITICAL",
+   "passed": true,
+   "detail": "out-of-order rows=0"
+  },
+  {
+   "check": "all_values_finite",
+   "severity": "CRITICAL",
+   "passed": true,
+   "detail": "rows with NaN/inf=0"
+  },
+  {
+   "check": "fraud_rate_plausible",
+   "severity": "WARN",
+   "passed": true,
+   "detail": "fraud rate=0.1727% (expected 0.05%-1%)"
+  },
+  {
+   "check": "no_exact_duplicate_rows",
+   "severity": "WARN",
+   "passed": false,
+   "detail": "extra duplicate copies=1,081 (handled in cleaning)"
+  },
+  {
+   "check": "zero_amount_rows",
+   "severity": "INFO",
+   "passed": true,
+   "detail": "Amount = 0 rows=1,825 (kept and flagged)"
+  },
+  {
+   "check": "pca_features_centered",
+   "severity": "WARN",
+   "passed": true,
+   "detail": "V columns with |mean|>0.5: []"
+  },
+  {
+   "check": "amount_extremes",
+   "severity": "INFO",
+   "passed": true,
+   "detail": "99.9th pct=3,000, max=25,691 (kept; tree models are robust)"
+  }
+ ],
+ "2. Staging data (after cleaning)": [
+  {
+   "check": "row_reconciliation",
+   "severity": "CRITICAL",
+   "passed": true,
+   "detail": "raw 284,807 = staging 283,726 + quarantined 1,081"
+  },
+  {
+   "check": "fraud_reconciliation",
+   "severity": "CRITICAL",
+   "passed": true,
+   "detail": "raw 492 = staging 473 + quarantined 19"
+  },
+  {
+   "check": "staging_has_no_duplicates",
+   "severity": "CRITICAL",
+   "passed": true,
+   "detail": "duplicate rows left=0"
+  },
+  {
+   "check": "txn_id_unique_and_contiguous",
+   "severity": "CRITICAL",
+   "passed": true,
+   "detail": "rows=283,726 distinct=283,726 range=1-283726"
+  },
+  {
+   "check": "staging_sorted_by_time",
+   "severity": "CRITICAL",
+   "passed": true,
+   "detail": "out-of-order rows=0"
+  },
+  {
+   "check": "staging_types",
+   "severity": "CRITICAL",
+   "passed": true,
+   "detail": "Class=TINYINT Amount=DOUBLE"
+  }
+ ]
+}
